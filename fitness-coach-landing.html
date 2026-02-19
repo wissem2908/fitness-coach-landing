@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Elite Fitness Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --accent: #FF3D00;
+    --accent2: #FF8C00;
+    --gold: #D4AF37;
+    --white: #F5F5F0;
+    --grey: #888888;
+    --light-grey: #CCCCCC;
+    --card-bg: #161616;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; line-height: 0.92; }
+  .condensed { font-family: 'Barlow Condensed', sans-serif; }
+  .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light-grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 10px 24px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .nav-cta:hover { background: var(--accent2); color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    background-color: #1a0a00;
+    overflow: hidden;
+  }
+  .hero-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.55;
+    filter: contrast(1.1) saturate(0.8);
+  }
+  /* IMAGE PLACEHOLDER — hero.jpg (16:9 or taller portrait, full-bleed)
+     SHOW: Coach training a client — intense gym environment, dramatic lighting from above/side.
+     Coach spotting a heavy barbell squat or pulling a client during sled push.
+     HIGH CONTRAST: dark gym background, sweat, chalk dust, motion blur on weights.
+     MOOD: raw, powerful, transformational. Shoot from low angle for dominance. */
+  .hero-placeholder {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a0500 0%, #0d0d0d 40%, #001a0d 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+  }
+  .hero-placeholder .ph-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.3); text-transform: uppercase;
+  }
+  .hero-placeholder .ph-filename {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; color: var(--accent); opacity: 0.5;
+  }
+  .hero-placeholder .ph-spec {
+    font-size: 12px; color: rgba(255,255,255,0.2);
+    font-family: monospace; text-align: center; line-height: 1.6;
+  }
+
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(8,8,8,0.85) 0%,
+      rgba(8,8,8,0.4) 60%,
+      rgba(8,8,8,0.1) 100%
+    );
+  }
+  .hero-overlay-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 300px;
+    background: linear-gradient(to top, var(--black) 0%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 40px 80px;
+    max-width: 780px;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow-line {
+    width: 40px; height: 2px; background: var(--accent);
+  }
+  .hero-h1 { font-size: clamp(72px, 11vw, 140px); color: var(--white); margin-bottom: 24px; }
+  .hero-h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 300;
+    color: var(--light-grey);
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 42px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateX(2px); }
+  .btn-ghost {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    position: absolute;
+    right: 40px; bottom: 80px;
+    z-index: 2;
+    display: flex; flex-direction: column; gap: 24px; align-items: flex-end;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; line-height: 1;
+    color: var(--white);
+  }
+  .hero-stat-num span { color: var(--accent); }
+  .hero-stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 40px; }
+  .section-header { margin-bottom: 60px; }
+  .section-header h2 { font-size: clamp(52px, 7vw, 88px); color: var(--white); margin-top: 12px; }
+  .section-header h2 em { color: var(--accent); font-style: normal; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--accent) 0%, rgba(255,61,0,0.2) 50%, transparent 100%);
+    margin: 0 40px;
+  }
+
+  /* ─── TRANSFORMATIONS ─── */
+  .transformations { background: var(--dark); }
+  .before-after-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .ba-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark2);
+    cursor: pointer;
+  }
+  .ba-card:hover .ba-overlay { opacity: 1; }
+  .ba-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    aspect-ratio: 1/1.2;
+  }
+  .ba-img-half {
+    position: relative;
+    overflow: hidden;
+  }
+  .ba-img-half img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: transform 0.5s;
+  }
+  .ba-card:hover .ba-img-half img { transform: scale(1.05); }
+
+  /* IMAGE PLACEHOLDERS — before_after_1.jpg through before_after_4.jpg (square pairs)
+     SHOW: Real body transformation photos in matching stance (front or side)
+     before: softer lighting, natural, relaxed posture
+     after: studio lighting, confident posture, visible muscle definition
+     ASPECT: portrait 4:5 for each half, shoot on neutral background
+     Include: male and female subjects, different body types, ages 25-55 */
+
+  .ph-block {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6px; padding: 12px;
+  }
+  .ph-block .ph-fn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.25); text-align: center;
+  }
+  .ph-block .ph-icon { font-size: 28px; opacity: 0.15; }
+
+  .ph-before {
+    background: linear-gradient(160deg, #1a1a2e 0%, #111 100%);
+  }
+  .ph-after {
+    background: linear-gradient(160deg, #2e1a0a 0%, #111 100%);
+  }
+
+  .ba-tag {
+    position: absolute;
+    top: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 4px 10px;
+  }
+  .ba-tag.before { left: 10px; background: rgba(0,0,0,0.7); color: var(--grey); }
+  .ba-tag.after { right: 50%; transform: translateX(50%); background: var(--accent); color: var(--white); }
+
+  .ba-info {
+    padding: 20px;
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,61,0,0.2);
+  }
+  .ba-result {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; color: var(--accent); line-height: 1;
+  }
+  .ba-details {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; color: var(--grey); letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+  .ba-name { font-weight: 600; color: var(--light-grey); }
+  .ba-overlay {
+    position: absolute; inset: 0;
+    background: rgba(255,61,0,0.05);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  /* ─── SOCIAL PROOF ─── */
+  .social-proof { background: var(--black); position: relative; overflow: hidden; }
+  .proof-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 240px);
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-bottom: 60px;
+    background: rgba(255,255,255,0.05);
+  }
+  .stat-block {
+    background: var(--black);
+    padding: 40px 32px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .stat-block:hover { border-color: var(--accent); }
+  .stat-block .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 100px);
+    line-height: 1; color: var(--white);
+  }
+  .stat-block .num span { color: var(--accent); }
+  .stat-block .stat-desc {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--grey); margin-top: 8px;
+  }
+  .proof-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px;
+  }
+  .proof-img {
+    overflow: hidden;
+    position: relative;
+    background: var(--dark2);
+  }
+  .proof-img.tall { grid-row: span 2; }
+  .proof-img img {
+    width: 100%; height: 100%; min-height: 220px;
+    object-fit: cover;
+    filter: contrast(1.05) saturate(0.9);
+    transition: transform 0.6s, filter 0.3s;
+  }
+  .proof-img:hover img { transform: scale(1.05); filter: contrast(1.1) saturate(1); }
+
+  /* IMAGE PLACEHOLDERS — proof_action_1.jpg through proof_action_4.jpg (varied ratios)
+     SHOW: Candid gym action shots. Real clients (not stock-model perfect bodies) training.
+     proof_action_1.jpg (tall, 9:16): Woman doing deadlifts, focused expression, chalk on hands
+     proof_action_2.jpg (16:9): Group class energy — multiple people doing box jumps
+     proof_action_3.jpg (square): Man doing pull-ups, back muscles visible
+     proof_action_4.jpg (square): Close-up of hands gripping barbell — raw, gritty
+     LIGHTING: High-contrast gym lighting, some motion blur OK for energy */
+
+  .proof-ph {
+    width: 100%; height: 100%; min-height: 200px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  .proof-ph .pf { font-family: 'Barlow Condensed', sans-serif; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+  .proof-ph .pi { font-size: 32px; opacity: 0.1; }
+  .proof-ph-1 { background: linear-gradient(180deg, #0d1a0d 0%, #0d0d0d 100%); }
+  .proof-ph-2 { background: linear-gradient(180deg, #1a0d00 0%, #0d0d0d 100%); }
+  .proof-ph-3 { background: linear-gradient(180deg, #1a001a 0%, #0d0d0d 100%); }
+  .proof-ph-4 { background: linear-gradient(180deg, #001a1a 0%, #0d0d0d 100%); }
+
+  /* ─── PROGRAMS ─── */
+  .programs { background: var(--dark); }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  .program-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .program-card:hover { transform: translateY(-4px); }
+  .program-img {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+  .program-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s, filter 0.3s;
+    filter: contrast(1.1) saturate(0.7);
+  }
+  .program-card:hover .program-img img {
+    transform: scale(1.08);
+    filter: contrast(1.1) saturate(1);
+  }
+  .program-ph {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+  }
+  .program-ph .pp-icon { font-size: 40px; opacity: 0.12; }
+  .program-ph .pp-fn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(255,255,255,0.2); text-align: center;
+    padding: 0 16px;
+  }
+  /* IMAGE PLACEHOLDERS:
+     program_weightloss.jpg (4:3): Person doing battle ropes or HIIT, sweat visible, high energy, red/warm tones
+     program_muscle.jpg (4:3): Man doing heavy bench press or bent-over rows, dramatic side lighting
+     program_online.jpg (4:3): Person on laptop reviewing workout plan at home gym or clean desk, modern
+     program_personal.jpg (4:3): Coach and client 1-on-1, coach correcting form, engaged interaction */
+  .prog-ph-1 { background: linear-gradient(160deg, #2e0a00 0%, #1a0000 50%, #111 100%); }
+  .prog-ph-2 { background: linear-gradient(160deg, #0a1a2e 0%, #001a0a 50%, #111 100%); }
+  .prog-ph-3 { background: linear-gradient(160deg, #1a1a0a 0%, #0a0a1a 50%, #111 100%); }
+  .prog-ph-4 { background: linear-gradient(160deg, #1a0a1a 0%, #1a0a00 50%, #111 100%); }
+
+  .program-accent-bar {
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .program-card:hover .program-accent-bar { transform: scaleX(1); }
+
+  .program-body { padding: 28px 24px; }
+  .program-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(255,61,0,0.3);
+    padding: 3px 10px; margin-bottom: 12px;
+  }
+  .program-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 26px;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .program-desc {
+    font-size: 14px; color: var(--grey);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+  .program-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px; color: var(--white); line-height: 1;
+  }
+  .program-price sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px; color: var(--grey);
+    font-weight: 300; vertical-align: middle;
+  }
+  .program-cta {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 13px; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 12px;
+    border: 1px solid rgba(255,61,0,0.4);
+    color: var(--accent);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .program-card:hover .program-cta {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+  }
+
+  /* ─── COACH AUTHORITY ─── */
+  .coach-section { background: var(--black); overflow: hidden; }
+  .coach-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .coach-images {
+    position: relative;
+    height: 600px;
+  }
+  .coach-portrait {
+    position: absolute;
+    left: 0; top: 0;
+    width: 70%;
+    height: 90%;
+    overflow: hidden;
+    background: var(--dark2);
+  }
+  .coach-portrait img, .coach-action img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: contrast(1.05);
+  }
+  /* IMAGE PLACEHOLDERS:
+     coach_portrait.jpg (3:4 portrait): Professional coach portrait — studio or gym backdrop.
+       Coach looking directly at camera, confident, arms crossed or hands on hips.
+       Wearing branded fitness apparel. Dramatic Rembrandt lighting. Strong jaw, focused eyes.
+     coach_action.jpg (square): Coach mid-demonstration — doing a pull-up or teaching form.
+       Motion, energy, expertise visible. Shot from slightly below for authority. */
+  .coach-action {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 55%;
+    height: 55%;
+    overflow: hidden;
+    background: var(--dark2);
+    border: 3px solid var(--black);
+  }
+  .coach-ph-portrait {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #0d1a2e 0%, #0d0d0d 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+  }
+  .coach-ph-action {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #2e1a00 0%, #0d0d0d 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+  }
+  .coach-ph-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.2); text-align: center;
+  }
+  .coach-ph-icon { font-size: 36px; opacity: 0.1; }
+
+  .accent-line {
+    width: 80px; height: 3px; background: var(--accent); margin-bottom: 24px;
+  }
+  .coach-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 72px); line-height: 1;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .coach-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 16px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 28px;
+  }
+  .coach-bio {
+    font-size: 16px; line-height: 1.8; color: var(--light-grey);
+    margin-bottom: 36px;
+  }
+  .cert-badges {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px;
+  }
+  .cert-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--dark2);
+    padding: 10px 16px;
+    border-left: 3px solid var(--accent);
+  }
+  .cert-badge .cb-icon { font-size: 18px; }
+  .cert-badge .cb-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--light-grey);
+  }
+  /* CERTIFICATION BADGES — replace cert icons with actual logo images:
+     cert_1.png: NSCA-CSCS logo badge (square, transparent background)
+     cert_2.png: NASM-CPT logo badge
+     cert_3.png: Precision Nutrition PN1 badge
+     cert_4.png: CrossFit L2 badge */
+
+  /* ─── HOW IT WORKS ─── */
+  .how-it-works { background: var(--dark); }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+  .steps-row::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+    z-index: 0;
+  }
+  .step {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px 40px;
+    text-align: center;
+  }
+  .step-img {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    width: 120px; height: 120px;
+    margin: 0 auto 24px;
+    border: 3px solid var(--accent);
+    background: var(--dark2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; opacity: 0.6;
+  }
+  /* IMAGE PLACEHOLDERS (square, circle-cropped):
+     step_consult.jpg: Coach and client seated, looking at laptop/phone, planning together
+     step_train.jpg: Intense training session, weights, explosive movement
+     step_followup.jpg: Coach and client reviewing progress app on phone, smiling
+     step_transform.jpg: Client flexing or posing confidently — the "after" moment */
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px; line-height: 1;
+    color: rgba(255,61,0,0.1); position: absolute;
+    top: -10px; left: 50%; transform: translateX(-50%);
+    z-index: -1; white-space: nowrap;
+  }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 20px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .step-desc { font-size: 14px; color: var(--grey); line-height: 1.7; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--black); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .testi-card {
+    background: var(--dark2);
+    padding: 36px 32px;
+    position: relative;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--accent); }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px; line-height: 0.8;
+    color: var(--accent); opacity: 0.12;
+    position: absolute; top: 20px; left: 24px;
+    pointer-events: none;
+  }
+  .testi-stars { color: var(--gold); font-size: 16px; margin-bottom: 20px; }
+  .testi-text {
+    font-size: 15px; line-height: 1.8;
+    color: var(--light-grey); margin-bottom: 28px;
+    position: relative; z-index: 1;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .testi-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--accent);
+    background: var(--dark); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; opacity: 0.3;
+  }
+  /* IMAGE PLACEHOLDERS — client_avatar_1.jpg through client_avatar_3.jpg (square, 1:1, circle-cropped)
+     SHOW: Friendly, confident headshots of real clients.
+     Natural lighting or studio. Mix of ages, ethnicities, both genders. Genuine smiles.
+     Informal but professional — no stock-photo stiffness. */
+  .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .testi-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 17px;
+    text-transform: uppercase; color: var(--white); letter-spacing: 0.05em;
+  }
+  .testi-meta { font-size: 12px; color: var(--grey); margin-top: 2px; }
+  .testi-result-badge {
+    display: inline-block;
+    background: rgba(255,61,0,0.15);
+    border: 1px solid rgba(255,61,0,0.3);
+    color: var(--accent);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    padding: 4px 10px; text-transform: uppercase;
+    margin-top: 12px;
+  }
+  .video-testi {
+    grid-column: span 3;
+    background: var(--dark2);
+    padding: 48px;
+    display: flex; align-items: center; gap: 48px;
+  }
+  .video-placeholder {
+    flex: 0 0 auto;
+    width: 340px; height: 200px;
+    background: linear-gradient(135deg, #1a0800 0%, #111 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  /* IMAGE PLACEHOLDER — testimonial_video_thumb.jpg (16:9):
+     Show: Client sitting comfortably, looking into camera, mid-speech.
+     Behind them: before/after transformation photos on wall or phone screen visible.
+     WARM lighting, genuine expression. NOT overly produced. */
+  .video-play {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    transition: transform 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+  .video-play:hover { transform: scale(1.1); background: var(--accent2); }
+  .video-play::after {
+    content: '';
+    border: 0 solid transparent;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 20px solid white;
+    margin-left: 4px;
+  }
+  .video-ph-label {
+    position: absolute; bottom: 12px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.2); text-transform: uppercase;
+  }
+  .video-testi-info { flex: 1; }
+  .video-testi-info .testi-text { margin-bottom: 16px; }
+
+  /* ─── BOOKING ─── */
+  .booking {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px;
+  }
+  .booking-bg {
+    position: absolute; inset: 0;
+    background: var(--dark2);
+  }
+  .booking-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    filter: contrast(1.2) saturate(0);
+  }
+  /* IMAGE PLACEHOLDER — gym_interior.jpg (16:9, wide):
+     SHOW: Modern premium gym interior — empty or sparse, dramatic.
+     Equipment in background, clean lines, epic lighting (shafts of light through windows).
+     Industrial aesthetic. Shot wide to fill background. */
+  .booking-bg-ph {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a0a00 50%, #0a0a0a 100%);
+  }
+  .booking-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.7) 50%, rgba(8,8,8,0.4) 100%);
+  }
+  .booking-content {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .booking-form {
+    background: rgba(22, 22, 22, 0.9);
+    padding: 48px 40px;
+    border: 1px solid rgba(255,61,0,0.15);
+    backdrop-filter: blur(20px);
+  }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--white); margin-bottom: 8px;
+  }
+  .form-sub { font-size: 14px; color: var(--grey); margin-bottom: 32px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey); display: block; margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--accent); background: rgba(255,61,0,0.04); }
+  .form-select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--grey);
+    padding: 14px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    transition: border-color 0.2s;
+  }
+  .form-select:focus { border-color: var(--accent); }
+  .form-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .form-submit:hover { background: var(--accent2); }
+  .whatsapp-btn {
+    display: flex; align-items: center; gap: 14px;
+    background: #25D366;
+    padding: 16px 24px;
+    text-decoration: none; margin-top: 16px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .whatsapp-btn:hover { background: #1da85a; transform: translateX(2px); }
+  .wa-icon { font-size: 24px; }
+  .wa-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 14px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: white;
+  }
+  .wa-sub { font-size: 11px; font-weight: 300; opacity: 0.8; color: white;
+    font-family: 'Barlow', sans-serif; display: block; }
+
+  .booking-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px; line-height: 0.95; color: var(--white);
+    margin: 20px 0 24px;
+  }
+  .booking-info h3 em { color: var(--accent); font-style: normal; }
+  .booking-info p { font-size: 16px; color: var(--grey); line-height: 1.8; margin-bottom: 32px; }
+  .cal-placeholder {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 32px;
+    text-align: center;
+  }
+  .cal-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 16px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--white); margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px; margin-top: 12px;
+  }
+  .cal-day {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.1em; color: var(--grey);
+    text-transform: uppercase; padding: 6px 0; text-align: center;
+  }
+  .cal-num {
+    text-align: center; padding: 8px 4px;
+    font-size: 13px; color: var(--grey);
+    cursor: pointer; transition: background 0.2s, color 0.2s;
+  }
+  .cal-num:hover { background: rgba(255,61,0,0.15); color: var(--white); }
+  .cal-num.available { color: var(--light-grey); }
+  .cal-num.selected { background: var(--accent); color: var(--white); }
+  .cal-num.today { border: 1px solid rgba(255,61,0,0.5); color: var(--white); }
+  .cal-note { font-size: 12px; color: var(--grey); margin-top: 16px; }
+
+  /* ─── FAQ ─── */
+  .faq { background: var(--dark); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .faq-item {
+    background: var(--dark2);
+    padding: 0;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  .faq-item.open { border-color: var(--accent); }
+  .faq-question {
+    padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px;
+  }
+  .faq-q-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 17px;
+    letter-spacing: 0.03em; color: var(--white);
+    line-height: 1.3;
+  }
+  .faq-toggle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--accent);
+    flex-shrink: 0; line-height: 1;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; }
+  .faq-answer-inner {
+    padding: 0 32px 28px;
+    font-size: 14px; line-height: 1.8; color: var(--grey);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 60px 40px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 0.08em;
+    color: var(--white); text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-links {
+    display: flex; gap: 32px; list-style: none; flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--grey); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-copy {
+    width: 100%;
+    font-size: 12px; color: rgba(255,255,255,0.15);
+    margin-top: 40px; text-align: center;
+  }
+  .social-icons { display: flex; gap: 16px; }
+  .social-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--grey);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+  .social-icon:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255,61,0,0.08);
+  }
+
+  /* ─── STICKY CTA BAR ─── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 99;
+    background: rgba(8,8,8,0.95);
+    border-top: 1px solid rgba(255,61,0,0.3);
+    padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(12px);
+    transform: translateY(100%);
+    transition: transform 0.3s;
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-bar-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 16px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .sticky-bar-text span { color: var(--accent); }
+
+  /* ─── IMAGE MAP REFERENCE PANEL ─── */
+  .image-map-panel {
+    background: #050505;
+    padding: 80px 40px;
+    border-top: 3px solid var(--accent);
+  }
+  .image-map-panel h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: var(--white); margin-bottom: 8px;
+  }
+  .image-map-panel .subtitle {
+    font-size: 14px; color: var(--grey); margin-bottom: 48px;
+  }
+  .img-map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .img-map-item {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 20px;
+    border-left: 3px solid var(--accent);
+  }
+  .img-map-filename {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .img-map-section {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 10px;
+  }
+  .img-map-ratio {
+    display: inline-block;
+    background: rgba(255,255,255,0.05);
+    font-family: monospace; font-size: 11px;
+    padding: 3px 8px; color: var(--light-grey); margin-bottom: 8px;
+  }
+  .img-map-desc { font-size: 13px; line-height: 1.7; color: var(--grey); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero-h1 { animation: fadeUp 0.7s ease 0.35s both; }
+  .hero-sub { animation: fadeUp 0.6s ease 0.5s both; }
+  .hero-ctas { animation: fadeUp 0.6s ease 0.65s both; }
+  .hero-stats { animation: fadeUp 0.7s ease 0.8s both; }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .divider { margin: 0 20px; }
+    .hero-content { padding: 0 20px 60px; }
+    .hero-stats { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .video-testi { grid-column: span 1; flex-direction: column; }
+    .video-placeholder { width: 100%; }
+    .booking-content { grid-template-columns: 1fr; }
+    .booking-info { order: -1; }
+    .coach-inner { grid-template-columns: 1fr; }
+    .coach-images { height: 400px; }
+    .steps-row { grid-template-columns: 1fr 1fr; }
+    .steps-row::after { display: none; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .proof-gallery { grid-template-columns: 1fr 1fr; }
+    .proof-img.tall { grid-row: span 1; }
+    .sticky-bar { padding: 12px 20px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .image-map-panel { padding: 60px 20px; }
+  }
+  @media (max-width: 520px) {
+    .programs-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .before-after-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">FORGE<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#transformations">Results</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#coach">Coach</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ─── 1. HERO ─── -->
+<section class="hero" id="hero">
+<div class="hero-img">
+  <img src="./images/hero.png" alt="Coach training client" class="hero-image">
+</div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="label">Elite Fitness Coaching</span>
+    </div>
+    <h1 class="display hero-h1">
+      BUILD<br>YOUR<br><em>BEST</em><br>BODY.
+    </h1>
+    <p class="hero-sub">
+      No generic plans. No excuses. Just a proven system built around you — designed to deliver real, lasting transformation in 90 days.
+    </p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-primary">Start Coaching →</a>
+      <a href="#transformations" class="btn-ghost">See Results ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">500<span>+</span></div>
+      <div class="hero-stat-label">Clients Transformed</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">12<span>+</span></div>
+      <div class="hero-stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">94<span>%</span></div>
+      <div class="hero-stat-label">Goal Achievement Rate</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 2. TRANSFORMATIONS ─── -->
+<section class="transformations" id="transformations">
+  <div class="section-header">
+    <p class="label">Real Results · Real People</p>
+    <h2 class="display">PROVEN<br><em>TRANSFORMATIONS</em></h2>
+  </div>
+
+  <div class="before-after-grid">
+
+    <!-- Card 1 -->
+    <div class="ba-card">
+      <div class="ba-images">
+        <div class="ba-img-half">
+          <div class="ph-before ph-block">
+           <img src="images/before01.png" />
+          </div>
+          <div class="ba-tag before">Before</div>
+        </div>
+        <div class="ba-img-half">
+          <div class="ph-after ph-block">
+             <img src="images/after01.png" />
+          </div>
+          <div class="ba-tag after">After</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-result">−22 KG</div>
+        <div class="ba-details"><span class="ba-name">Marcus T.</span> · 16 Weeks · Fat Loss Program</div>
+      </div>
+      <div class="ba-overlay"></div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="ba-card">
+      <div class="ba-images">
+        <div class="ba-img-half">
+          <div class="ph-before ph-block">
+            <img src="images/before02.png" />
+          </div>
+          <div class="ba-tag before">Before</div>
+        </div>
+        <div class="ba-img-half">
+          <div class="ph-after ph-block">
+            <img src="images/after02.png" />
+          </div>
+          <div class="ba-tag after">After</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-result">+14 KG MUSCLE</div>
+        <div class="ba-details"><span class="ba-name">Sophie R.</span> · 6 Months · Muscle Building</div>
+      </div>
+      <div class="ba-overlay"></div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="ba-card">
+      <div class="ba-images">
+        <div class="ba-img-half">
+          <div class="ph-before ph-block">
+          <img src="images/before03.png" />
+          </div>
+          <div class="ba-tag before">Before</div>
+        </div>
+        <div class="ba-img-half">
+          <div class="ph-after ph-block">
+                <img src="images/after03.png" />
+          </div>
+          <div class="ba-tag after">After</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-result">−18 KG</div>
+        <div class="ba-details"><span class="ba-name">David K.</span> · 12 Weeks · Online Coaching</div>
+      </div>
+      <div class="ba-overlay"></div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="ba-card">
+      <div class="ba-images">
+        <div class="ba-img-half">
+          <div class="ph-before ph-block">
+             <img src="images/before04.png" />
+          </div>
+          <div class="ba-tag before">Before</div>
+        </div>
+        <div class="ba-img-half">
+          <div class="ph-after ph-block">
+          <img src="images/after04.png" />
+          </div>
+          <div class="ba-tag after">After</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-result">TOTAL BODY RECOMP</div>
+        <div class="ba-details"><span class="ba-name">Aïcha M.</span> · 20 Weeks · Personal Training</div>
+      </div>
+      <div class="ba-overlay"></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 3. SOCIAL PROOF ─── -->
+<section class="social-proof" id="proof">
+  <div class="proof-bg-text">RESULTS</div>
+
+  <div class="stats-row">
+    <div class="stat-block">
+      <div class="num">500<span>+</span></div>
+      <div class="stat-desc">Clients Transformed</div>
+    </div>
+    <div class="stat-block">
+      <div class="num">12<span>+</span></div>
+      <div class="stat-desc">Years Experience</div>
+    </div>
+    <div class="stat-block">
+      <div class="num">94<span>%</span></div>
+      <div class="stat-desc">Goal Achievement Rate</div>
+    </div>
+  </div>
+
+  <div class="proof-gallery">
+    <div class="proof-img tall">
+      <div class="proof-ph proof-ph-1">
+        <img src="images/img01.png" />
+      </div>
+    </div>
+    <div class="proof-img">
+      <div class="proof-ph proof-ph-2">
+      <img src="images/img02.png" />
+      </div>
+    </div>
+    <div class="proof-img">
+      <div class="proof-ph proof-ph-3">
+        <div class="pi">🔥</div>
+        <div class="pf">proof_action_3.jpg<br>1:1 square · Man doing pull-ups<br>back muscles visible</div>
+      </div>
+    </div>
+    <div class="proof-img">
+      <div class="proof-ph proof-ph-4">
+        <img src="images/img04.png" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 4. PROGRAMS ─── -->
+<section class="programs" id="programs">
+  <div class="section-header">
+    <p class="label">Choose Your Path</p>
+    <h2 class="display">COACHING<br><em>PROGRAMS</em></h2>
+  </div>
+
+  <div class="programs-grid">
+
+    <!-- Program 1 -->
+    <div class="program-card">
+      <div class="program-img">
+        <div class="program-ph prog-ph-1">
+         <img src="images/img05.png" />
+        </div>
+      </div>
+      <div class="program-accent-bar"></div>
+      <div class="program-body">
+        <span class="program-tag">Fat Loss</span>
+        <div class="program-title">Shred Program</div>
+        <p class="program-desc">Aggressive fat loss without muscle sacrifice. HIIT + metabolic resistance training + nutrition tracking.</p>
+        <div class="program-price">149€ <sub>/ month</sub></div>
+        <a href="#booking" class="program-cta">Get Started →</a>
+      </div>
+    </div>
+
+    <!-- Program 2 -->
+    <div class="program-card">
+      <div class="program-img">
+        <div class="program-ph prog-ph-2">
+           <img src="images/img06.png" />
+        </div>
+      </div>
+      <div class="program-accent-bar"></div>
+      <div class="program-body">
+        <span class="program-tag">Muscle Building</span>
+        <div class="program-title">Mass Program</div>
+        <p class="program-desc">Progressive overload, periodized hypertrophy blocks and optimized nutrition for maximum muscle gains.</p>
+        <div class="program-price">149€ <sub>/ month</sub></div>
+        <a href="#booking" class="program-cta">Get Started →</a>
+      </div>
+    </div>
+
+    <!-- Program 3 -->
+    <div class="program-card">
+      <div class="program-img">
+        <div class="program-ph prog-ph-3">
+         <img src="images/img07.png" />
+        </div>
+      </div>
+      <div class="program-accent-bar"></div>
+      <div class="program-body">
+        <span class="program-tag">Remote</span>
+        <div class="program-title">Online Coaching</div>
+        <p class="program-desc">Full programming, weekly check-ins, video form reviews and direct WhatsApp access — wherever you are.</p>
+        <div class="program-price">99€ <sub>/ month</sub></div>
+        <a href="#booking" class="program-cta">Get Started →</a>
+      </div>
+    </div>
+
+    <!-- Program 4 -->
+    <div class="program-card">
+      <div class="program-img">
+        <div class="program-ph prog-ph-4">
+          <div class="pp-icon">🎯</div>
+          <div class="pp-fn">program_personal.jpg<br>4:3 · Coach correcting client form · 1-on-1 interaction</div>
+        </div>
+      </div>
+      <div class="program-accent-bar"></div>
+      <div class="program-body">
+        <span class="program-tag">Premium</span>
+        <div class="program-title">VIP Training</div>
+        <p class="program-desc">Total immersion. In-person sessions, meal planning, lifestyle coaching and 24/7 coach access.</p>
+        <div class="program-price">399€ <sub>/ month</sub></div>
+        <a href="#booking" class="program-cta">Get Started →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 5. COACH AUTHORITY ─── -->
+<section class="coach-section" id="coach">
+  <div class="coach-inner">
+    <div class="coach-images">
+      <div class="coach-portrait">
+        <!-- REPLACE WITH: coach_portrait.jpg (3:4 portrait) -->
+        <div class="coach-ph-portrait">
+          <div class="coach-ph-icon">👤</div>
+          <div class="coach-ph-label">coach_portrait.jpg<br>3:4 portrait · Studio / gym<br>Confident direct gaze · Rembrandt light<br>Branded apparel · Strong posture</div>
+        </div>
+      </div>
+      <div class="coach-action">
+        <!-- REPLACE WITH: coach_action.jpg (1:1 square) -->
+        <div class="coach-ph-action">
+          <div class="coach-ph-icon">🏋️</div>
+          <div class="coach-ph-label">coach_action.jpg<br>1:1 square · Mid-exercise demo<br>Pull-up or teaching form<br>Low angle · Energy + expertise</div>
+        </div>
+      </div>
+    </div>
+    <div class="coach-info">
+      <p class="label">Meet Your Coach</p>
+      <div class="coach-name display">ALEX<br>FORSTER</div>
+      <div class="coach-title">NSCA-CSCS · 12 Years · 500+ Clients</div>
+      <p class="coach-bio">
+        I spent 12 years on gym floors, competition stages and online coaching calls — learning exactly what separates people who transform from people who plateau. No one-size-fits-all plans. No fads. Just hard science, smarter training and accountability that actually works.
+      </p>
+      <div class="cert-badges">
+        <!-- REPLACE ICONS WITH: cert_1.png, cert_2.png, cert_3.png, cert_4.png (square transparent logos) -->
+        <div class="cert-badge">
+          <div class="cb-icon">🎓</div>
+          <div class="cb-text">NSCA-CSCS<br><span style="font-weight:300;font-size:10px;color:var(--grey)">cert_1.png</span></div>
+        </div>
+        <div class="cert-badge">
+          <div class="cb-icon">🎓</div>
+          <div class="cb-text">NASM-CPT<br><span style="font-weight:300;font-size:10px;color:var(--grey)">cert_2.png</span></div>
+        </div>
+        <div class="cert-badge">
+          <div class="cb-icon">🎓</div>
+          <div class="cb-text">Precision Nutrition<br><span style="font-weight:300;font-size:10px;color:var(--grey)">cert_3.png</span></div>
+        </div>
+        <div class="cert-badge">
+          <div class="cb-icon">🎓</div>
+          <div class="cb-text">CrossFit L2<br><span style="font-weight:300;font-size:10px;color:var(--grey)">cert_4.png</span></div>
+        </div>
+      </div>
+      <a href="#booking" class="btn-primary">Train With Me →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 6. HOW IT WORKS ─── -->
+<section class="how-it-works" id="process">
+  <div class="section-header" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+    <p class="label">Simple · Proven · Effective</p>
+    <h2 class="display">HOW IT<br><em>WORKS</em></h2>
+  </div>
+
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-img">
+        <!-- step_consult.jpg: Coach + client on laptop, planning session, warm lighting -->
+        📋
+      </div>
+      <div class="step-num">01</div>
+      <div class="step-title">Free Consultation</div>
+      <p class="step-desc">We assess your goals, lifestyle, training history and what's actually been holding you back. Zero pressure. Full clarity.</p>
+      <br><small style="color:var(--grey);font-size:11px;font-family:monospace">step_consult.jpg · 1:1 circle</small>
+    </div>
+    <div class="step">
+      <div class="step-img">
+        🏋️
+      </div>
+      <div class="step-num">02</div>
+      <div class="step-title">Your Custom Plan</div>
+      <p class="step-desc">A complete training + nutrition system, built specifically for your body, schedule and target outcome.</p>
+      <br><small style="color:var(--grey);font-size:11px;font-family:monospace">step_train.jpg · 1:1 circle</small>
+    </div>
+    <div class="step">
+      <div class="step-img">
+        📊
+      </div>
+      <div class="step-num">03</div>
+      <div class="step-title">Weekly Check-Ins</div>
+      <p class="step-desc">Progress tracking, form reviews, plan adjustments and direct coach access. You're never left guessing.</p>
+      <br><small style="color:var(--grey);font-size:11px;font-family:monospace">step_followup.jpg · 1:1 circle</small>
+    </div>
+    <div class="step">
+      <div class="step-img">
+        🏆
+      </div>
+      <div class="step-num">04</div>
+      <div class="step-title">Your Transformation</div>
+      <p class="step-desc">Results that are visible, measurable and sustainable. Not just before-and-after photos — a new relationship with your body.</p>
+      <br><small style="color:var(--grey);font-size:11px;font-family:monospace">step_transform.jpg · 1:1 circle</small>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 7. TESTIMONIALS ─── -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <p class="label">Client Stories</p>
+    <h2 class="display">WHAT THEY<br><em>SAY</em></h2>
+  </div>
+
+  <div class="testi-grid">
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I'd tried every diet and every PT. Nothing stuck. Alex rebuilt everything from the ground up — my training, my mindset, my nutrition. I dropped 22kg and for the first time in my life I actually enjoy going to the gym."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <!-- client_avatar_1.jpg: 1:1 square, friendly headshot, natural lighting -->
+          👤
+        </div>
+        <div>
+          <div class="testi-name">Marcus T.</div>
+          <div class="testi-meta">Fat Loss Program · 16 Weeks</div>
+          <div class="testi-result-badge">−22 KG</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"As a busy mum of two, I thought transformation was for someone else. Online coaching fit my life perfectly and the results shocked me. I'm stronger than I've ever been and I have the energy to keep up with my kids."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <!-- client_avatar_2.jpg: 1:1 square, warm natural light, genuine smile -->
+          👤
+        </div>
+        <div>
+          <div class="testi-name">Sophie R.</div>
+          <div class="testi-meta">Online Coaching · 6 Months</div>
+          <div class="testi-result-badge">+14 KG MUSCLE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The programming is next level but it's the accountability that changes everything. Alex keeps you honest, adapts when life gets in the way and celebrates every win. My confidence is unrecognisable."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">
+          <!-- client_avatar_3.jpg: 1:1 square, confident expression, studio or gym -->
+          👤
+        </div>
+        <div>
+          <div class="testi-name">David K.</div>
+          <div class="testi-meta">VIP Training · 12 Weeks</div>
+          <div class="testi-result-badge">TOTAL RECOMP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO TESTIMONIAL -->
+    <div class="video-testi">
+      <div class="video-placeholder">
+        <!-- testimonial_video_thumb.jpg: 16:9, client speaking to camera, before/after visible behind them -->
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0800,#0d0d0d);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <div class="video-play"></div>
+          <div class="video-ph-label">testimonial_video_thumb.jpg · 16:9<br>Client speaking · Warm light · Before/after visible</div>
+        </div>
+      </div>
+      <div class="video-testi-info">
+        <p class="label">Video Testimonial</p>
+        <p class="testi-text" style="margin-top:12px">"Watch Aïcha share her 20-week journey from feeling defeated to competing in her first fitness event. In her own words."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👤</div>
+          <div>
+            <div class="testi-name">Aïcha M.</div>
+            <div class="testi-meta">20 Weeks · Full Body Transformation</div>
+            <div class="testi-result-badge">WATCH STORY →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 8. BOOKING ─── -->
+<section class="booking" id="booking">
+  <div class="booking-bg">
+    <!-- REPLACE WITH: gym_interior.jpg (16:9 wide, modern gym, dramatic light shafts, industrial aesthetic) -->
+    <div class="booking-bg-ph"></div>
+  </div>
+  <div class="booking-overlay"></div>
+
+  <div class="booking-content">
+    <div class="booking-info">
+      <p class="label">Limited Spots Available</p>
+      <h3 class="display">READY TO<br><em>START?</em></h3>
+      <p>Book your free 30-minute consultation. No commitment, no pressure — just an honest conversation about your goals and how we get you there.</p>
+
+      <!-- Calendar Placeholder -->
+      <div class="cal-placeholder">
+        <div class="cal-header">
+          <span>← February 2026</span>
+          <span style="font-size:13px;color:var(--grey)">Pick a date →</span>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day">Mo</div><div class="cal-day">Tu</div><div class="cal-day">We</div>
+          <div class="cal-day">Th</div><div class="cal-day">Fr</div><div class="cal-day">Sa</div><div class="cal-day">Su</div>
+          <div class="cal-num"></div><div class="cal-num"></div><div class="cal-num"></div><div class="cal-num"></div><div class="cal-num"></div>
+          <div class="cal-num">1</div><div class="cal-num">2</div>
+          <div class="cal-num available">3</div><div class="cal-num available">4</div><div class="cal-num today">5</div>
+          <div class="cal-num available">6</div><div class="cal-num available">7</div><div class="cal-num">8</div><div class="cal-num">9</div>
+          <div class="cal-num available">10</div><div class="cal-num available">11</div><div class="cal-num available">12</div>
+          <div class="cal-num selected">13</div><div class="cal-num available">14</div><div class="cal-num">15</div><div class="cal-num">16</div>
+          <div class="cal-num available">17</div><div class="cal-num available">18</div><div class="cal-num available">19</div>
+          <div class="cal-num available">20</div><div class="cal-num available">21</div><div class="cal-num">22</div><div class="cal-num">23</div>
+          <div class="cal-num available">24</div><div class="cal-num available">25</div><div class="cal-num available">26</div>
+          <div class="cal-num available">27</div><div class="cal-num available">28</div>
+        </div>
+        <div class="cal-note">🟠 Available slots · Select a date then choose your time</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="booking-form">
+        <div class="form-title">Book Free Call</div>
+        <p class="form-sub">30 minutes · No obligation · Direct with coach</p>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input class="form-input" type="tel" placeholder="+33 6 00 00 00 00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Goal</label>
+          <select class="form-select">
+            <option>— Select your main goal —</option>
+            <option>Lose Fat</option>
+            <option>Build Muscle</option>
+            <option>Body Recomposition</option>
+            <option>General Fitness</option>
+            <option>Sport Performance</option>
+          </select>
+        </div>
+        <button class="form-submit">Request Free Consultation →</button>
+      </div>
+
+      <a href="https://wa.me/33600000000" class="whatsapp-btn" style="text-decoration:none;display:flex;align-items:center;gap:14px;margin-top:16px;">
+        <div class="wa-icon">💬</div>
+        <div>
+          <div class="wa-text">Message on WhatsApp</div>
+          <span class="wa-sub">Usually replies within the hour</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 9. FAQ ─── -->
+<section class="faq" id="faq">
+  <div class="section-header" style="max-width:700px;">
+    <p class="label">Frequently Asked</p>
+    <h2 class="display">GOT<br><em>QUESTIONS?</em></h2>
+  </div>
+
+  <div class="faq-grid" id="faqGrid">
+
+    <div class="faq-item open">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-q-text">How fast will I see results?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Most clients notice significant changes within 4–6 weeks — better energy, improved strength and visible body composition shifts. Dramatic visual transformation typically takes 12–20 weeks depending on your starting point and consistency.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-q-text">Do I need gym access for online coaching?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Not necessarily. Programs can be adapted for full gym, home gym, or bodyweight-only setups. We design around the equipment you have, not around what's ideal.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-q-text">How often will we communicate?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Online coaching includes weekly structured check-ins plus ongoing WhatsApp access for questions between sessions. VIP clients have effectively unlimited contact — your progress is the priority.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-q-text">What if I've never trained before?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Beginners make some of the most dramatic progress. We build your foundations correctly so you're never injured, never confused and always progressing. Experience isn't required — commitment is.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-q-text">Is nutrition coaching included?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Yes — all programs include a personalised nutrition framework. Not a rigid meal plan (those never last), but a flexible, science-based system you can actually sustain long-term.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <div class="faq-q-text">What's your cancellation policy?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Monthly rolling agreements with 30 days notice to cancel. No long lock-in contracts. You stay because it's working, not because you're trapped.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">FORGE<span>.</span></a>
+    <ul class="footer-links">
+      <li><a href="#transformations">Results</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#coach">Coach</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#booking">Book Now</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+    <div class="social-icons">
+      <div class="social-icon">ig</div>
+      <div class="social-icon">yt</div>
+      <div class="social-icon">tt</div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 FORGE Coaching · All Rights Reserved · Built to convert · Template reusable for any fitness coach</div>
+</footer>
+
+<!-- ─── STICKY BAR ─── -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text"><span>Free consultation</span> — Limited spots this month</div>
+  <a href="#booking" class="btn-primary" style="font-size:13px;padding:14px 28px;">Book Now →</a>
+</div>
+
+<!-- ─── IMAGE MAP REFERENCE PANEL ─── -->
+<div class="image-map-panel">
+  <h2 class="display">IMAGE <em>MAP</em></h2>
+  <div class="subtitle">Complete reference for all required photos · Drop into the marked locations above</div>
+
+  <div class="img-map-grid">
+
+    <div class="img-map-item">
+      <div class="img-map-filename">hero.jpg</div>
+      <div class="img-map-section">§1 · Hero Section · Full-width background</div>
+      <div class="img-map-ratio">Ratio: 16:9 or portrait fill</div>
+      <div class="img-map-desc">Coach training a client — heavy squat spot or sled push. Dramatic top/side lighting. Dark gym background. Chalk dust, sweat, motion blur on weights. Low camera angle for power. High contrast. Black & warm tones.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">before_after_1a.jpg · 1b.jpg</div>
+      <div class="img-map-section">§2 · Transformations · Card 1 pair</div>
+      <div class="img-map-ratio">Ratio: 4:5 portrait each</div>
+      <div class="img-map-desc">Male client (Marcus), front or side stance. BEFORE: softer light, relaxed posture, natural. AFTER: studio lighting, proud posture, visible muscle definition. Match pose exactly for visual comparison.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">before_after_2a.jpg · 2b.jpg</div>
+      <div class="img-map-section">§2 · Transformations · Card 2 pair</div>
+      <div class="img-map-ratio">Ratio: 4:5 portrait each</div>
+      <div class="img-map-desc">Female client (Sophie), muscle building result. Same pose before/after. After shot shows clear muscle development, confident athletic posture. Neutral grey backdrop for clarity.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">before_after_3a.jpg · 3b.jpg</div>
+      <div class="img-map-section">§2 · Transformations · Card 3 pair</div>
+      <div class="img-map-ratio">Ratio: 4:5 portrait each</div>
+      <div class="img-map-desc">Male client (David, online coaching). Show dramatic fat loss result, matching stance. Ideal: side profile to highlight posture and body shape change.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">before_after_4a.jpg · 4b.jpg</div>
+      <div class="img-map-section">§2 · Transformations · Card 4 pair</div>
+      <div class="img-map-ratio">Ratio: 4:5 portrait each</div>
+      <div class="img-map-desc">Female client (Aïcha), total body recomposition. Mix: front pose BEFORE and athletic/strong pose AFTER (flexing bicep or celebratory). Different body type — wider representation.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">proof_action_1.jpg</div>
+      <div class="img-map-section">§3 · Social Proof · Gallery tall left</div>
+      <div class="img-map-ratio">Ratio: 9:16 tall portrait</div>
+      <div class="img-map-desc">Woman doing deadlifts, intense focus, chalk on hands. High contrast gym lighting. Hair in bun, athletic wear. Real effort visible — not posed. Dark background, bar loaded heavy.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">proof_action_2.jpg</div>
+      <div class="img-map-section">§3 · Social Proof · Gallery top right</div>
+      <div class="img-map-ratio">Ratio: 16:9 landscape</div>
+      <div class="img-map-desc">Group class energy — 4-6 people doing box jumps simultaneously. Candid, motion-blur OK for energy. Mix of body types and ages. Motivating, communal feel.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">proof_action_3.jpg</div>
+      <div class="img-map-section">§3 · Social Proof · Gallery mid right</div>
+      <div class="img-map-ratio">Ratio: 1:1 square</div>
+      <div class="img-map-desc">Man doing pull-ups, back muscles visible. Shot from behind/side showing muscle engagement. Grimace of effort, genuine strain. Dramatic single-light setup for muscle definition.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">proof_action_4.jpg</div>
+      <div class="img-map-section">§3 · Social Proof · Gallery bottom right</div>
+      <div class="img-map-ratio">Ratio: 1:1 square</div>
+      <div class="img-map-desc">Close-up of hands gripping barbell. Chalk, veins, calluses visible. Raw, gritty, textural. Black background or gym floor. Symbolic of dedication and hard work.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">program_weightloss.jpg</div>
+      <div class="img-map-section">§4 · Programs · Shred card</div>
+      <div class="img-map-ratio">Ratio: 4:3 landscape</div>
+      <div class="img-map-desc">Person doing battle ropes or sprinting. High energy, sweat visible, red/orange warm tones. Face shows maximum effort. Ideally female subject for variety. Dark gym with dramatic lighting.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">program_muscle.jpg</div>
+      <div class="img-map-section">§4 · Programs · Mass card</div>
+      <div class="img-map-ratio">Ratio: 4:3 landscape</div>
+      <div class="img-map-desc">Man doing heavy bench press or bent-over rows. Dramatic single-source side lighting emphasizing muscle. Heavy barbell loaded. Powerful, focused expression. Dark blue/cold tones.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">program_online.jpg</div>
+      <div class="img-map-section">§4 · Programs · Online coaching card</div>
+      <div class="img-map-ratio">Ratio: 4:3 landscape</div>
+      <div class="img-map-desc">Person reviewing workout plan on laptop at clean desk or home gym. Athletic wear, notebook nearby. Natural window light. Modern, focused, aspirational. Could be male or female.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">program_personal.jpg</div>
+      <div class="img-map-section">§4 · Programs · VIP Training card</div>
+      <div class="img-map-ratio">Ratio: 4:3 landscape</div>
+      <div class="img-map-desc">Coach and client in 1-on-1 session. Coach correcting squat form or spotting. Clear engagement and connection. Both must look athletic and professional. Action mid-exercise.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">coach_portrait.jpg</div>
+      <div class="img-map-section">§5 · Coach Authority · Main portrait</div>
+      <div class="img-map-ratio">Ratio: 3:4 portrait</div>
+      <div class="img-map-desc">Professional coach portrait in gym or studio. Direct camera gaze, confident stance (arms crossed or hands on hips). Branded athletic apparel. Rembrandt or dramatic side lighting. Strong jaw, focused. HIGH resolution — this is a trust-builder.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">coach_action.jpg</div>
+      <div class="img-map-section">§5 · Coach Authority · Overlay photo</div>
+      <div class="img-map-ratio">Ratio: 1:1 square</div>
+      <div class="img-map-desc">Coach mid-demonstration — doing a pull-up or teaching proper deadlift form. Motion and energy visible. Shot from slightly below for authority. Gym environment visible in background.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">client_avatar_1.jpg · 2.jpg · 3.jpg</div>
+      <div class="img-map-section">§7 · Testimonials · Author headshots</div>
+      <div class="img-map-ratio">Ratio: 1:1 square (circle-cropped)</div>
+      <div class="img-map-desc">Friendly, confident headshots. Natural or studio lighting. Mix: male 30s (Marcus), female 40s (Sophie), male 25s (David). Genuine authentic smiles — NOT stock-photo stiffness. Show real people.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">testimonial_video_thumb.jpg</div>
+      <div class="img-map-section">§7 · Testimonials · Video thumbnail</div>
+      <div class="img-map-ratio">Ratio: 16:9 landscape</div>
+      <div class="img-map-desc">Client (Aïcha) seated, speaking to camera mid-sentence. Behind her: before/after transformation photos on wall or phone screen. Warm authentic lighting. NOT overproduced. Real home or gym environment.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">gym_interior.jpg</div>
+      <div class="img-map-section">§8 · Booking · Background image</div>
+      <div class="img-map-ratio">Ratio: 16:9 or wider</div>
+      <div class="img-map-desc">Modern premium gym interior — dramatic. Light shafts through windows, equipment silhouetted. Clean industrial aesthetic. Sparse or empty for editorial feel. Used at 20% opacity behind form.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">cert_1.png · cert_2.png · cert_3.png · cert_4.png</div>
+      <div class="img-map-section">§5 · Coach Authority · Certification badges</div>
+      <div class="img-map-ratio">Format: square, transparent PNG</div>
+      <div class="img-map-desc">Official certification logo badges: NSCA-CSCS, NASM-CPT, Precision Nutrition PN1, CrossFit L2. Download from official bodies. White version on transparent BG for dark theme. Max 80×80px display.</div>
+    </div>
+
+    <div class="img-map-item">
+      <div class="img-map-filename">step_consult.jpg · step_train.jpg · step_followup.jpg · step_transform.jpg</div>
+      <div class="img-map-section">§6 · How It Works · Process circles</div>
+      <div class="img-map-ratio">Ratio: 1:1 square (circle-cropped)</div>
+      <div class="img-map-desc">4 lifestyle photos for process steps. Consult: coach + client on laptop. Train: explosive gym movement. Follow-up: reviewing progress app together. Transform: client flexing/celebrating their result.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  // Sticky bar
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      stickyBar.classList.add('visible');
+    } else {
+      stickyBar.classList.remove('visible');
+    }
+  });
+
+  // Calendar interaction
+  document.querySelectorAll('.cal-num.available').forEach(d => {
+    d.addEventListener('click', function() {
+      document.querySelectorAll('.cal-num').forEach(x => x.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+  });
+</script>
+
+</body>
+</html>
